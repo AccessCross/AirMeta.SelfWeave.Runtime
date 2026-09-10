@@ -4,9 +4,11 @@ using System.Text.Json;
 namespace AirMeta.SelfWeave.Runtime.Tests;
 
 [TestClass]
+/// <summary><para>zh-cn:验证运行时契约、治理和序列化边界。</para><para>en-us:Verifies runtime contracts, governance, and serialization boundaries.</para></summary>
 public sealed class RuntimeContractGuardTests
 {
     [TestMethod]
+    /// <summary><para>zh-cn:验证决策默认要求治理审查和追踪。</para><para>en-us:Verifies that decision defaults require governance review and tracing.</para></summary>
     public void DecisionDefaultsRequireGovernanceAndTrace()
     {
         var decision = new RuntimeDecision(
@@ -27,6 +29,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证稳定状态提案必须携带状态守卫。</para><para>en-us:Verifies that stable-state proposals require a state guard.</para></summary>
     public void StableStateProposalRequiresStateGuard()
     {
         var proposal = new RuntimeProposal(
@@ -44,6 +47,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证兼容能力可通过版本协商。</para><para>en-us:Verifies that a compatible capability passes version negotiation.</para></summary>
     public void CompatibleCapabilityPassesVersionNegotiation()
     {
         var capability = CreateCapability();
@@ -60,6 +64,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证决策序列化不暴露执行状态。</para><para>en-us:Verifies that decision serialization does not expose execution state.</para></summary>
     public void DecisionSerializationDoesNotExposeExecutionState()
     {
         var decision = new RuntimeDecision(
@@ -80,6 +85,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证插件握手不能替换运行时治理。</para><para>en-us:Verifies that a plugin handshake cannot replace runtime governance.</para></summary>
     public void PluginHandshakeCannotReplaceRuntimeGovernance()
     {
         var capability = CreateCapability();
@@ -104,6 +110,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证依赖边界拒绝承载层和数据访问依赖。</para><para>en-us:Verifies that dependency boundaries reject carrier and data-access dependencies.</para></summary>
     public void DependencyBoundaryRejectsCarrierAndDataAccessDependencies()
     {
         var violations = RuntimeContractGuard.ValidateDependencyBoundary(
@@ -116,6 +123,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证契约项目不引用运行时承载或数据访问包。</para><para>en-us:Verifies that the contract project references no runtime carrier or data-access packages.</para></summary>
     public void ContractProjectDoesNotReferenceRuntimeCarrierOrDataAccessPackages()
     {
         var projectFile = FindRepositoryRoot()
@@ -131,6 +139,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证公共契约可往返 JSON 序列化。</para><para>en-us:Verifies that public contracts round-trip through JSON serialization.</para></summary>
     public void PublicContractsRoundTripThroughJson()
     {
         var snapshot = new RuntimeContextSnapshot(
@@ -154,6 +163,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证初始快照可序列化。</para><para>en-us:Verifies that initial snapshots are serializable.</para></summary>
     public void InitialSnapshotsAreSerializable()
     {
         RuntimeSnapshot[] snapshots =
@@ -173,6 +183,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证初始决策和提案保留治理字段。</para><para>en-us:Verifies that initial decisions and proposals retain governance fields.</para></summary>
     public void InitialDecisionsAndProposalsKeepGovernanceFields()
     {
         EngineDecision[] decisions =
@@ -199,6 +210,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证兼容矩阵报告具体失败原因。</para><para>en-us:Verifies that the compatibility matrix reports specific failure reasons.</para></summary>
     public void CompatibilityMatrixReportsSpecificFailureReasons()
     {
         var capability = CreateCapability();
@@ -249,6 +261,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证追踪校验拒绝私有披露字段。</para><para>en-us:Verifies that trace validation rejects private disclosure fields.</para></summary>
     public void TraceValidationRejectsPrivateDisclosure()
     {
         var trace = new RuntimeTrace(
@@ -269,6 +282,7 @@ public sealed class RuntimeContractGuardTests
     }
 
     [TestMethod]
+    /// <summary><para>zh-cn:验证契约源文件保持在契约命名空间内。</para><para>en-us:Verifies that contract source files remain inside the contract namespace.</para></summary>
     public void ContractSourceFilesStayInsideContractNamespace()
     {
         var root = FindRepositoryRoot();
@@ -292,6 +306,7 @@ public sealed class RuntimeContractGuardTests
         }
     }
 
+    /// <summary><para>zh-cn:创建测试用引擎能力。</para><para>en-us:Creates the engine capability used by tests.</para></summary>
     private static EngineCapability CreateCapability()
     {
         return new EngineCapability(
@@ -308,6 +323,7 @@ public sealed class RuntimeContractGuardTests
             TraceDisclosureLevel.PublicAudit);
     }
 
+    /// <summary><para>zh-cn:定位运行时仓库根目录。</para><para>en-us:Locates the runtime repository root.</para></summary>
     private static DirectoryInfo FindRepositoryRoot()
     {
         var directory = new DirectoryInfo(AppContext.BaseDirectory);
